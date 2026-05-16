@@ -1,1 +1,428 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albuk Global | Digital Agreement & Onboarding Portal</title>
+    <!-- Tailwind CSS for Premium UI Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Signature Pad for Smooth Mobile Touch Drawing -->
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    <!-- html2pdf.js for Client-Side Branded PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37',
+                            goldDark: '#AA820A',
+                            goldLight: '#F3E5AB',
+                            bgBlack: '#121212',
+                            cardBlack: '#1C1C1E',
+                            borderGray: '#2C2C2E'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Custom Scrollbar for Agreement Box */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1C1C1E;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 3px;
+        }
+        canvas {
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="bg-brand-bg-black text-gray-200 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER -->
+    <header class="border-b border-brand-borderGray bg-brand-cardBlack px-4 py-4 sticky top-0 z-50 shadow-md">
+        <div class="max-w-xl mx-auto flex items-center justify-between">
+            <div class="flex flex-col">
+                <span class="text-xs uppercase tracking-widest text-brand-gold font-bold">Onboarding Portal</span>
+                <h1 class="text-lg font-extrabold text-white tracking-tight">ALBUK<span class="text-brand-gold">GLOBAL</span></h1>
+            </div>
+            <div class="text-right">
+                <span class="text-[10px] bg-brand-gold/10 text-brand-gold border border-brand-gold/30 px-2 py-1 rounded-full font-mono">v1.0.0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow px-4 py-6 max-w-xl mx-auto w-full space-y-6">
+        
+        <!-- INTRO HERO -->
+        <div class="bg-gradient-to-br from-brand-cardBlack to-neutral-900 p-5 rounded-xl border border-brand-borderGray shadow-xl">
+            <h2 class="text-xl font-bold text-white mb-1">Digital Representative Agreement</h2>
+            <p class="text-xs text-gray-400 leading-relaxed">Please complete the identity form, read the terms carefully, and sign via the touch interface below to finalize your registration.</p>
+        </div>
+
+        <!-- FORM: STEP 1 & 2 (IDENTITY CAPTURE) -->
+        <form id="agreementForm" class="space-y-6">
+            <div class="bg-brand-cardBlack p-5 rounded-xl border border-brand-borderGray space-y-4 shadow-xl">
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-gold border-b border-brand-borderGray pb-2">1. Identity & Role Capture</h3>
+                
+                <div class="grid grid-cols-1 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-1">Full Name (As per National ID) *</label>
+                        <input type="text" id="fullName" required class="w-full bg-brand-bg-black border border-brand-borderGray rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-gold transition">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">National ID Number *</label>
+                            <input type="text" id="nationalId" required class="w-full bg-brand-bg-black border border-brand-borderGray rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-gold transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Phone Number *</label>
+                            <input type="tel" id="phoneNumber" placeholder="07XXXXXXXX" required class="w-full bg-brand-bg-black border border-brand-borderGray rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-gold transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-1">Email Address (Optional)</label>
+                        <input type="email" id="emailAddress" class="w-full bg-brand-bg-black border border-brand-borderGray rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-gold transition">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Role / Position *</label>
+                            <select id="rolePosition" required class="w-full bg-brand-bg-black border border-brand-borderGray rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-gold transition">
+                                <option value="Field Representative">Field Representative</option>
+                                <option value="Marketer">Marketer / Agent</option>
+                                <option value="Digital Merchant">Digital Merchant</option>
+                                <option value="Affiliate Partner">Affiliate Partner</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-400 mb-1">Commission Plan *</label>
+                            <select id="commissionPlan" required class="w-full bg-brand-bg-black border border-brand-borderGray rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-gold transition">
+                                <option value="Standard Per-Sale Commission">Standard Per-Sale</option>
+                                <option value="Tiered Performance Tier">Tiered Performance</option>
+                                <option value="Fixed Partner Rate">Fixed Partner Rate</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- FUTURE READY ACCORDION TOGGLE -->
+                    <details class="group border-t border-brand-borderGray/50 pt-2">
+                        <summary class="list-none flex items-center justify-between text-xs text-brand-gold/80 cursor-pointer font-medium py-1">
+                            <span>+ Optional Business Info (Future Upgrades)</span>
+                            <span class="transition-transform group-open:rotate-180">▼</span>
+                        </summary>
+                        <div class="grid grid-cols-1 gap-3 pt-3 transition-all duration-300">
+                            <div>
+                                <label class="block text-[11px] text-gray-400 mb-1">Business Name (If applicable)</label>
+                                <input type="text" id="businessName" class="w-full bg-brand-bg-black border border-brand-borderGray rounded-lg px-3 py-2 text-xs text-white">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] text-gray-400 mb-1">Location / Region</label>
+                                    <input type="text" id="location" class="w-full bg-brand-bg-black border border-brand-borderGray rounded-lg px-3 py-2 text-xs text-white" placeholder="e.g., Mlolongo">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-gray-400 mb-1">Referral Code</label>
+                                    <input type="text" id="referralCode" class="w-full bg-brand-bg-black border border-brand-borderGray rounded-lg px-3 py-2 text-xs text-white">
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- AGREEMENT TERMS DISPLAY -->
+            <div class="bg-brand-cardBlack p-5 rounded-xl border border-brand-borderGray space-y-3 shadow-xl">
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-gold border-b border-brand-borderGray pb-2">2. Agreement Terms & Clauses</h3>
+                
+                <div id="agreementTextContainer" class="custom-scrollbar h-48 overflow-y-auto bg-brand-bg-black p-3 rounded-lg border border-brand-borderGray text-xs text-gray-400 space-y-3 leading-relaxed">
+                    <!-- Loaded dynamically via JavaScript Configurations -->
+                </div>
+
+                <!-- CHECKBOX CONSENT -->
+                <div class="flex items-start gap-3 pt-2">
+                    <input type="checkbox" id="consentCheckbox" class="mt-1 w-4 h-4 rounded text-brand-gold bg-brand-bg-black border-brand-borderGray focus:ring-0 accent-brand-gold cursor-pointer">
+                    <label for="consentCheckbox" class="text-xs text-gray-300 select-none cursor-pointer leading-tight">
+                        I confirm that I have read, understood, and explicitly agreed to the terms, conditions, and operational policies of this Albuk Global agreement.
+                    </label>
+                </div>
+            </div>
+
+            <!-- SIGNATURE PAD SECTION -->
+            <div class="bg-brand-cardBlack p-5 rounded-xl border border-brand-borderGray space-y-3 shadow-xl">
+                <div class="flex justify-between items-center border-b border-brand-borderGray pb-2">
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-gold">3. Digital Signature Pad</h3>
+                    <button type="button" id="clearSignatureBtn" class="text-[11px] bg-red-950/40 text-red-400 border border-red-900/50 px-2 py-1 rounded hover:bg-red-900/40 transition">Clear Pad</button>
+                </div>
+                
+                <p class="text-[11px] text-gray-400">Use your finger or stylus to sign within the designated dark grid area below:</p>
+                
+                <div class="bg-neutral-950 border border-brand-borderGray rounded-lg overflow-hidden relative">
+                    <canvas id="signatureCanvas" class="w-full h-40 bg-neutral-950"></canvas>
+                </div>
+            </div>
+
+            <!-- SUBMIT ACTION -->
+            <button type="submit" id="submitBtn" class="w-full py-3 bg-gradient-to-r from-brand-gold to-brand-goldDark text-black font-bold rounded-xl text-sm shadow-lg hover:brightness-110 active:scale-[0.99] transition flex items-center justify-center gap-2">
+                <span>⚡</span> Finalize & Download Agreement
+            </button>
+        </form>
+
+        <!-- LIVE NOTIFICATION / LOG CONTAINER -->
+        <div id="statusAlert" class="hidden text-xs p-3 rounded-lg border text-center transition-all duration-300"></div>
+
+    </main>
+
+    <!-- HIDDEN PRISTINE TEMPLATE FOR PERFECT PDF RENDERING -->
+    <div id="pdfPrintTemplate" class="hidden bg-white text-black p-12 space-y-6 font-serif text-sm">
+        <div class="flex justify-between items-end border-b-2 border-black pb-4">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight">ALBUK GLOBAL</h1>
+                <p class="text-xs text-gray-500 font-sans">Legal Document Portal • Verification Copy</p>
+            </div>
+            <div class="text-right font-sans text-xs text-gray-600">
+                <div><strong>Doc ID:</strong> <span id="pdfDocId"></span></div>
+                <div><strong>Timestamp:</strong> <span id="pdfTimestamp"></span></div>
+            </div>
+        </div>
+
+        <div class="space-y-2 font-sans bg-gray-50 p-4 border border-gray-200 rounded">
+            <h2 class="text-xs uppercase tracking-wider font-bold text-gray-700">Parties & Information Summary</h2>
+            <table class="w-full text-xs text-left border-collapse">
+                <tr><th class="py-1 w-1/3 text-gray-600">Full Legal Name:</th><td id="pdfName" class="font-bold"></td></tr>
+                <tr><th class="py-1 text-gray-600">National ID Number:</th><td id="pdfId" class="font-mono"></td></tr>
+                <tr><th class="py-1 text-gray-600">Mobile Number:</th><td id="pdfPhone"></td></tr>
+                <tr><th class="py-1 text-gray-600">Email Address:</th><td id="pdfEmail"></td></tr>
+                <tr><th class="py-1 text-gray-600">Assigned Designation:</th><td id="pdfRole"></td></tr>
+                <tr><th class="py-1 text-gray-600">Remuneration Structure:</th><td id="pdfCommission"></td></tr>
+            </table>
+        </div>
+
+        <div class="space-y-3">
+            <h2 class="text-xs uppercase tracking-wider font-bold text-gray-700 font-sans">Binding Terms and Covenants</h2>
+            <div id="pdfContractBody" class="text-[11px] text-justify leading-relaxed space-y-2 text-gray-800">
+                <!-- Injected via configuration -->
+            </div>
+        </div>
+
+        <div class="pt-8 border-t border-gray-300 grid grid-cols-2 gap-8 font-sans">
+            <div class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-gray-600 block">Executed Sign-off Authority</span>
+                <p class="text-[11px] text-gray-500">Electronically certified and autographed by the legal representative listed above via physical interactive screen interface.</p>
+                <div class="border border-gray-300 rounded p-2 bg-white flex items-center justify-center h-24 w-48">
+                    <img id="pdfSignatureImg" src="" alt="Signature" class="max-h-full max-w-full object-contain">
+                </div>
+            </div>
+            <div class="space-y-1 text-right text-[10px] text-gray-400 self-end">
+                <p>Powered by Albuk Global Core Infrastructure</p>
+                <p>© 2026 Albuk Global • Support: 0768 789382</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-brand-borderGray bg-brand-cardBlack px-4 py-4 text-center space-y-1">
+        <p class="text-xs text-gray-400">Powered by <span class="text-brand-gold font-medium">Albuk Global</span></p>
+        <p class="text-[10px] text-gray-600">© 2026 Albuk Global • Field onboarding assistance: <strong>0768 789382</strong></p>
+    </footer>
+
+    <!-- LOGIC CONFIGURATION & WORKFLOW ENGINE -->
+    <script>
+        // GLOBAL SYSTEM CONFIGURATION
+        const CONFIG = {
+            brandName: "Albuk Global",
+            agreementVersion: "AG-2026-V1",
+            clauses: [
+                { title: "1. Scope of Engagement", text: "The signee is engaged exclusively as an independent operating field representative or digital affiliate. This agreement establishes no traditional employer-employee relationship, partnership, joint venture, or agency franchise framework." },
+                { title: "2. Proprietary Assets & Intellectual Property", text: "All core software solutions, architectures, mobile interfaces, code assets, configurations, design schemes, and systematic methodologies remain under the absolute ownership of Albuk Global. No title, code rights, or system configurations pass to the agent." },
+                { title: "3. Commission Framework & Payouts", text: "Remuneration structures operate strictly on a verified per-completed-sale system. Commissions are processed and approved only upon successful verification of genuine system onboarding, verified consumer utility payments, or physical product deliveries." },
+                { title: "4. Information Governance & Data Sovereignty", text: "All derived local customer leads, transactional datasets, phone indexes, merchant histories, and organizational telemetry records compiled during operating hours remain under the strict proprietary custody of Albuk Global." },
+                { title: "5. Operational Integrity & Code of Conduct", text: "The representative guarantees absolute professional precision, zero misrepresentation of software functionalities, and strict compliance with local consumer protection guidelines within target operational jurisdictions." }
+            ]
+        };
+
+        // DOM ELEMENTS REFERENCE
+        const agreementTextContainer = document.getElementById('agreementTextContainer');
+        const pdfContractBody = document.getElementById('pdfContractBody');
+        const canvas = document.getElementById('signatureCanvas');
+        const clearBtn = document.getElementById('clearSignatureBtn');
+        const form = document.getElementById('agreementForm');
+        const consentCheckbox = document.getElementById('consentCheckbox');
+        const statusAlert = document.getElementById('statusAlert');
+
+        let signaturePad;
+
+        // INITIALIZATION
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAgreementClauses();
+            initSignaturePad();
+            setupCanvasResponsiveness();
+        });
+
+        // INJECT CONTRACT PARAGRAPHS
+        function loadAgreementClauses() {
+            let htmlContent = "";
+            let pdfContent = "";
+            
+            CONFIG.clauses.forEach(clause => {
+                htmlContent += `<div class="mb-2"><h4 class="font-semibold text-gray-200">${clause.title}</h4><p>${clause.text}</p></div>`;
+                pdfContent += `<p><strong>${clause.title}</strong> — ${clause.text}</p>`;
+            });
+
+            agreementTextContainer.innerHTML = htmlContent;
+            pdfContractBody.innerHTML = pdfContent;
+        }
+
+        // TOUCH CANVAS INITIALIZATION
+        function initSignaturePad() {
+            signaturePad = new SignaturePad(canvas, {
+                penColor: '#D4AF37', // Match Gold Aesthetic inside UI
+                backgroundColor: 'rgba(0, 0, 0, 0)'
+            });
+        }
+
+        // CONTROL HIGH-DPI CANVAS DISPLAY ON SMARTPHONES
+        function setupCanvasResponsiveness() {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            canvas.width = canvas.offsetWidth * ratio;
+            canvas.height = canvas.offsetHeight * ratio;
+            canvas.getContext("2d").scale(ratio, ratio);
+            signaturePad.clear();
+        }
+
+        // HANDLE CANVAS RESIZE IF PHONE ROTATES
+        window.addEventListener("resize", () => {
+            const currentData = signaturePad.toData();
+            setupCanvasResponsiveness();
+            signaturePad.fromData(currentData);
+        });
+
+        // ACTION: CLEAR SIGNATURE
+        clearBtn.addEventListener('click', () => {
+            signaturePad.clear();
+            showAlert('Signature canvas cleared.', 'info');
+        });
+
+        // WORKFLOW FINALIZATION & FORM VALIDATION
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // 1. Check Consent Checkbox
+            if (!consentCheckbox.checked) {
+                showAlert('CRITICAL: You must explicitly check the box confirming your consent to the terms.', 'error');
+                return;
+            }
+
+            // 2. Validate Signature Trajectory Existence
+            if (signaturePad.isEmpty()) {
+                showAlert('CRITICAL: Form cannot be submitted without an interactive touchscreen signature.', 'error');
+                return;
+            }
+
+            try {
+                // Generate Dynamic Contextual Unique Meta-parameters
+                const uniqueId = 'AGB-' + Math.floor(100000 + Math.random() * 900000);
+                const currentTime = new Date().toISOString().replace('T', ' ').substring(0, 19);
+                const signatureDataURL = signaturePad.toDataURL('image/png');
+
+                // Read Form Values
+                const formData = {
+                    id: uniqueId,
+                    timestamp: currentTime,
+                    fullName: document.getElementById('fullName').value.trim(),
+                    nationalId: document.getElementById('nationalId').value.trim(),
+                    phoneNumber: document.getElementById('phoneNumber').value.trim(),
+                    email: document.getElementById('emailAddress').value.trim() || 'N/A',
+                    role: document.getElementById('rolePosition').value,
+                    commission: document.getElementById('commissionPlan').value,
+                    businessName: document.getElementById('businessName').value.trim() || 'N/A',
+                    location: document.getElementById('location').value.trim() || 'N/A',
+                    referralCode: document.getElementById('referralCode').value.trim() || 'N/A'
+                };
+
+                // 3. Persist Locally into LocalStorage Engine
+                saveToLocalStorage(formData);
+
+                // 4. Fire Complete PDF Compiling Pipeline
+                await compileAndDownloadPDF(formData, signatureDataURL);
+
+                showAlert(`Success! Record ${uniqueId} saved locally and PDF export initialized.`, 'success');
+            } catch (err) {
+                console.error(err);
+                showAlert('An exceptional structural error occurred generating your PDF compilation.', 'error');
+            }
+        });
+
+        // STORAGE PIPELINE
+        function saveToLocalStorage(data) {
+            let activeAgreements = JSON.parse(localStorage.getItem('albuk_agreements') || '[]');
+            activeAgreements.push(data);
+            localStorage.setItem('albuk_agreements', JSON.stringify(activeAgreements));
+        }
+
+        // PDF GENERATION AND COMPILE ENGINE
+        async function compileAndDownloadPDF(data, imgDataUrl) {
+            // Populate Invisible Standard Template Elements
+            document.getElementById('pdfDocId').innerText = data.id;
+            document.getElementById('pdfTimestamp').innerText = data.timestamp;
+            document.getElementById('pdfName').innerText = data.fullName.toUpperCase();
+            document.getElementById('pdfId').innerText = data.nationalId;
+            document.getElementById('pdfPhone').innerText = data.phoneNumber;
+            document.getElementById('pdfEmail').innerText = data.email;
+            document.getElementById('pdfRole').innerText = data.role;
+            document.getElementById('pdfCommission').innerText = data.commission;
+            
+            const pdfSigImg = document.getElementById('pdfSignatureImg');
+            pdfSigImg.src = imgDataUrl;
+
+            // Wait for image rendering loop to sync
+            await new Promise(resolve => pdfSigImg.onload = resolve);
+
+            // Execute html2pdf.js processing parameters
+            const templateElement = document.getElementById('pdfPrintTemplate');
+            
+            const printOptions = {
+                margin:       [0.5, 0.5, 0.5, 0.5],
+                filename:     `Albuk_Agreement_${data.fullName.replace(/\s+/g, '_')}_${data.id}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, logging: false },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            // Process pipeline off-screen
+            templateElement.classList.remove('hidden');
+            await html2pdf().set(printOptions).from(templateElement).save();
+            templateElement.classList.add('hidden');
+        }
+
+        // HELPER LOGGING ALERTS INFRASTRUCTURE
+        function showAlert(msg, type) {
+            statusAlert.classList.remove('hidden', 'bg-red-950', 'border-red-500', 'text-red-400', 'bg-green-950', 'border-green-500', 'text-green-400', 'bg-neutral-800', 'border-brand-gold', 'text-brand-gold');
+            
+            if (type === 'error') {
+                statusAlert.classList.add('bg-red-950', 'border-red-500', 'text-red-400');
+            } else if (type === 'success') {
+                statusAlert.classList.add('bg-green-950', 'border-green-500', 'text-green-400');
+            } else {
+                statusAlert.classList.add('bg-neutral-800', 'border-brand-gold', 'text-brand-gold');
+            }
+            
+            statusAlert.innerText = msg;
+            statusAlert.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
